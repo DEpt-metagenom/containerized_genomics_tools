@@ -6,6 +6,7 @@ RUN apk add --no-cache build-base \
 FROM python:3.13-alpine
 
 RUN apk add --no-cache libgcc
+RUN apk add --no-cache bash
 
 COPY --from=builder /install/ /usr/local/
 
