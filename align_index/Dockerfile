@@ -65,12 +65,14 @@ ARG SAMTOOLS_VERSION=1.18
 ARG HTSLIB_VERSION=1.20
 ARG SAMBAMBA_VERSION=1.0.1
 
-LABEL org.opencontainers.image.title="BWA, minimap2, and samtools" \
-      org.opencontainers.image.description="Pinned read alignment tools with Samtools linked to HTSlib" \
-      org.opencontainers.image.version="bwa-${BWA_VERSION}_minimap2-${MINIMAP2_VERSION}_samtools-${SAMTOOLS_VERSION}_htslib-${HTSLIB_VERSION}_sambamba-${SAMBAMBA_VERSION}"
+LABEL org.opencontainers.image.title="Alignment, indexing, and sequence tools" \
+      org.opencontainers.image.description="Pinned read alignment tools with Samtools linked to HTSlib, plus bioawk and bedtools" \
+      org.opencontainers.image.version="bwa-${BWA_VERSION}_minimap2-${MINIMAP2_VERSION}_samtools-${SAMTOOLS_VERSION}_htslib-${HTSLIB_VERSION}_sambamba-${SAMBAMBA_VERSION}_bioawk_bedtools"
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
+        bedtools \
+        bioawk \
         libbz2-1.0 \
         libcurl4 \
         libdeflate0 \
@@ -93,7 +95,9 @@ RUN ldconfig \
     && minimap2 --version | grep -Fx "${MINIMAP2_VERSION}-r1175" \
     && samtools --version | head -n 1 | grep -F "samtools ${SAMTOOLS_VERSION}" \
     && samtools --version | grep -F "Using htslib ${HTSLIB_VERSION}" \
-    && sambamba --version 2>&1 | grep -F "${SAMBAMBA_VERSION}"
+    && sambamba --version 2>&1 | grep -F "${SAMBAMBA_VERSION}" \
+    && bioawk 'BEGIN { print "ok" }' | grep -Fx "ok" \
+    && bedtools --version
 
 ENV PATH="/usr/local/bin:${PATH}"
 
