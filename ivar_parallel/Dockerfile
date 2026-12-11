@@ -54,6 +54,7 @@ RUN apt-get update \
         libncursesw6 \
         libssl3 \
         zlib1g \
+        procps \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=build /usr/local/bin/samtools /usr/local/bin/samtools
