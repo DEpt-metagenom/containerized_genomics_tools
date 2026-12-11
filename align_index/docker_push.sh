@@ -8,7 +8,7 @@ DOCKER_IMAGE=${DOCKER_USER}/${TOOL}:${VERSION}
 # sudo docker rmi -f $(sudo docker images -aq)
 # sudo docker system prune -a
 
-sudo docker build -t ${TOOL} .
+sudo docker build --network host -t ${TOOL} .
 
 sudo docker tag ${TOOL} ${DOCKER_IMAGE}
 sudo docker push ${DOCKER_IMAGE}
